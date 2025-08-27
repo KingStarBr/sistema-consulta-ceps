@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Consulta de Endereços</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="logo">SUA LOGO AQUI</div>
+      </div>
+      <h1>Sistema de Consulta de Endereços</h1>
+      <div class="user-info">
+        <span id="user-ip"></span>
+        <span id="user-status" class="user-badge">Usuário</span>
+        <button id="admin-btn" class="admin-btn" style="display:none;">Admin</button>
+        <button id="logout-btn" class="logout-btn">Sair</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="input-section">
+        <h2>Consultar Endereços/CEPs</h2>
+        <textarea id="enderecos-input" placeholder="Digite endereços ou CEPs, um por linha..."></textarea>
+        <button id="consultar-btn">Consultar</button>
+      </div>
+
+      <div class="results-section">
+        <h2>Resultados</h2>
+        <div class="results-controls">
+          <button id="export-txt">Exportar TXT</button>
+          <button id="export-xls">Exportar XLS</button>
+          <button id="limpar-btn" class="btn-secondary">Limpar</button>
+        </div>
+        <div class="table-container">
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th>CEP</th>
+                <th>Endereço</th>
+                <th>Bairro</th>
+                <th>Município</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Em desenvolvimento</p>
+    </footer>
+  </div>
+
+  <!-- Modal Login -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <h2>Login</h2>
+      <p>Seu IP: <span id="login-ip"></span></p>
+      <p>Entre em contato com o administrador para liberar seu acesso.</p>
+      <div class="admin-buttons">
+        <button id="fechar-login">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Admin -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-content admin-modal">
+      <h2>Painel Administrativo</h2>
+      <div class="admin-section">
+        <h3>Gerenciar Permissões</h3>
+        <div class="admin-controls">
+          <input type="text" id="novo-ip" placeholder="Digite um IP">
+          <select id="nivel-acesso">
+            <option value="user">Usuário</option>
+            <option value="admin">Administrador</option>
+          </select>
+          <button id="adicionar-ip">Adicionar IP</button>
+        </div>
+        <h4>IPs com acesso</h4>
+        <div class="table-container">
+          <table id="ips-table">
+            <thead>
+              <tr>
+                <th>IP</th>
+                <th>Nível de Acesso</th>
+                <th>Data de Adição</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="admin-buttons">
+        <button id="fechar-admin">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
